@@ -10,10 +10,10 @@ These are starting points, not a product. lyra deliberately ships no code for an
 
 ## Install
 
-In one line (clones into a temporary directory and runs the installer):
+In one line (the clone stays in the current directory, so a later `git pull` shows updates):
 
 ```sh
-d=$(mktemp -d) && git clone --depth 1 https://github.com/GeneralD/lyra-lyrics-scripts.git "$d" && "$d/install.sh"
+git clone --depth 1 https://github.com/GeneralD/lyra-lyrics-scripts.git && ./lyra-lyrics-scripts/install.sh
 ```
 
 Or step by step:
