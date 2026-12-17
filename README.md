@@ -1,5 +1,7 @@
 # lyra-lyrics-scripts
 
+![lyra-lyrics-scripts](assets/hero.png)
+
 ![license](https://img.shields.io/badge/license-MIT-blue) ![python](https://img.shields.io/badge/python-3-blue) ![lyra](https://img.shields.io/badge/lyra-%E2%89%A52.36.0-lightgrey)
 
 Lyrics sources for [lyra](https://github.com/GeneralD/lyra)'s custom fallback (`[lyrics] fallback_command`). A small dispatcher asks four Japanese and Chinese lyrics sites at once, and hands **every** answer to lyra, so the menu bar item can offer each one as a candidate.
