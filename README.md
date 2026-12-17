@@ -10,18 +10,15 @@ These are starting points, not a product. lyra deliberately ships no code for an
 
 ## Install
 
-In one line (the clone stays in the current directory, so a later `git pull` shows updates):
-
 ```sh
-git clone --depth 1 https://github.com/GeneralD/lyra-lyrics-scripts.git && ./lyra-lyrics-scripts/install.sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/GeneralD/lyra-lyrics-scripts/HEAD/install.sh)"
 ```
 
-Or step by step:
+Or from a clone, if you would rather read it first:
 
 ```sh
-git clone https://github.com/GeneralD/lyra-lyrics-scripts.git
-cd lyra-lyrics-scripts
-./install.sh
+git clone --depth 1 https://github.com/GeneralD/lyra-lyrics-scripts.git
+./lyra-lyrics-scripts/install.sh
 ```
 
 `install.sh` copies `lyrics-fallback.py` and `sources/` into `$LYRA_CONFIG_DIR/scripts` (default `~/.config/lyra/scripts`). It never overwrites a file you already have, so an edited copy stays yours. It then prints the config to add:
