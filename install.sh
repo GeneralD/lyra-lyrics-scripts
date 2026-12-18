@@ -22,14 +22,18 @@ else
 fi
 
 mkdir -p "$dest"
-for item in lyrics-fallback.py sources; do
-  if [ -e "$dest/$item" ]; then
-    printf 'kept    %s (already there)\n' "$dest/$item"
-  else
-    cp -R "$here/$item" "$dest/$item"
-    printf 'copied  %s\n' "$dest/$item"
-  fi
-done
+# File by file, so a sources/ directory you already have still gains the files
+# it lacks, and nothing you edited is touched.
+(cd "$here" && find lyrics-fallback.py sources -type f ! -name '*.pyc' ! -path '*/__pycache__/*') | sort |
+  while IFS= read -r file; do
+    if [ -e "$dest/$file" ]; then
+      printf 'kept    %s (already there)\n' "$dest/$file"
+    else
+      mkdir -p "$dest/$(dirname "$file")"
+      cp "$here/$file" "$dest/$file"
+      printf 'copied  %s\n' "$dest/$file"
+    fi
+  done
 
 cat <<TOML
 
